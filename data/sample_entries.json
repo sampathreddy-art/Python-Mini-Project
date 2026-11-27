@@ -1,0 +1,1785 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "title": "Squares list v2",
+      "category": "Performance",
+      "code": "def squares(n):\n    out = []\n    for i in range(n):\n        out.append(i * i)\n    return out\n\nprint(squares(6))\n",
+      "difficulty": "Medium",
+      "explanation": "Defines 1 function(s): `squares(n)`. Uses 1 loop(s). Prints results to the console. Returns a computed value to its caller.",
+      "improved_code": "def squares(n):\n    \"\"\"Squares.\"\"\"\n    out = [i * i for i in range(n)]\n    return out\nprint(squares(6))",
+      "rationale": "- Replaced an append-in-a-loop with a list comprehension.\n- Added a docstring to `squares()`.\n- Note: the rewrite goes through the AST, so comments are not preserved.\n\nTip (Performance): Prefer built-ins and comprehensions; avoid repeated work inside loops.",
+      "status": "Documented",
+      "tags": [
+        "loops",
+        "comprehension"
+      ],
+      "metrics_before": {
+        "lines": 6,
+        "functions": 1,
+        "complexity": 2,
+        "docstring_coverage": 0.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 5,
+        "functions": 1,
+        "complexity": 2,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "passed",
+        "stdout": "[0, 1, 4, 9, 16, 25]\n",
+        "stderr": "",
+        "runtime_ms": 13.1
+      },
+      "test_improved": {
+        "status": "passed",
+        "stdout": "[0, 1, 4, 9, 16, 25]\n",
+        "stderr": "",
+        "runtime_ms": 17.9
+      },
+      "score": 81.5,
+      "source": "seed",
+      "id": "3dac163a",
+      "created_at": "2026-09-30T00:58:40",
+      "updated_at": "2026-09-30T00:58:40"
+    },
+    {
+      "title": "Hello script",
+      "category": "Style",
+      "code": "print('hello world')\n",
+      "difficulty": "Medium",
+      "explanation": "Prints results to the console.",
+      "improved_code": "print('hello world')\n",
+      "rationale": "- No safe automatic improvement found; the code already follows the common patterns.\n\nTip (Style): Follow PEP 8 and PEP 20: compare with None using `is`, return booleans directly.",
+      "status": "Documented",
+      "tags": [
+        "script"
+      ],
+      "metrics_before": {
+        "lines": 1,
+        "functions": 0,
+        "complexity": 1,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 1,
+        "functions": 0,
+        "complexity": 1,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "passed",
+        "stdout": "hello world\n",
+        "stderr": "",
+        "runtime_ms": 12.3
+      },
+      "test_improved": {
+        "status": "passed",
+        "stdout": "hello world\n",
+        "stderr": "",
+        "runtime_ms": 14.5
+      },
+      "score": 60.0,
+      "source": "seed",
+      "id": "e2c06da6",
+      "created_at": "2026-10-03T07:07:40",
+      "updated_at": "2026-10-03T07:07:40"
+    },
+    {
+      "title": "Average of empty list v3",
+      "category": "Bug Fix",
+      "code": "def average(nums):\n    return sum(nums) / len(nums)\n\nprint(average([1, 2, 3]))\nprint(average([]))\n",
+      "difficulty": "Hard",
+      "explanation": "Defines 1 function(s): `average(nums)`. Prints results to the console. Returns a computed value to its caller.",
+      "improved_code": "def average(nums):\n    \"\"\"Average.\"\"\"\n    return sum(nums) / len(nums)\nprint(average([1, 2, 3]))\nprint(average([]))",
+      "rationale": "- Added a docstring to `average()`.\n- Note: the rewrite goes through the AST, so comments are not preserved.\n\nTip (Bug Fix): Add guard clauses for empty or invalid input before computing.",
+      "status": "Draft",
+      "tags": [
+        "edge-case",
+        "zerodivision"
+      ],
+      "metrics_before": {
+        "lines": 4,
+        "functions": 1,
+        "complexity": 1,
+        "docstring_coverage": 0.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 5,
+        "functions": 1,
+        "complexity": 1,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "failed",
+        "stdout": "2.0\n",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\n  File \"<string>\", line 2, in average\nZeroDivisionError: division by zero\n",
+        "runtime_ms": 17.5
+      },
+      "test_improved": {
+        "status": "failed",
+        "stdout": "2.0\n",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\n  File \"<string>\", line 3, in average\nZeroDivisionError: division by zero\n",
+        "runtime_ms": 17.3
+      },
+      "score": 58.5,
+      "source": "seed",
+      "id": "1b048abb",
+      "created_at": "2026-10-03T11:26:40",
+      "updated_at": "2026-10-03T11:26:40"
+    },
+    {
+      "title": "Recursive Fibonacci v4",
+      "category": "Performance",
+      "code": "def fib(n):\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nprint([fib(i) for i in range(12)])\n",
+      "difficulty": "Easy",
+      "explanation": "Defines 1 function(s): `fib(n)`. Branches in 1 place(s). Prints results to the console. Returns a computed value to its caller.",
+      "improved_code": "def fib(n):\n    \"\"\"Fib.\"\"\"\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\nprint([fib(i) for i in range(12)])",
+      "rationale": "- Added a docstring to `fib()`.\n- Note: the rewrite goes through the AST, so comments are not preserved.\n\nTip (Performance): Prefer built-ins and comprehensions; avoid repeated work inside loops.",
+      "status": "Draft",
+      "tags": [
+        "recursion"
+      ],
+      "metrics_before": {
+        "lines": 5,
+        "functions": 1,
+        "complexity": 3,
+        "docstring_coverage": 0.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 6,
+        "functions": 1,
+        "complexity": 3,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "passed",
+        "stdout": "[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]\n",
+        "stderr": "",
+        "runtime_ms": 15.6
+      },
+      "test_improved": {
+        "status": "passed",
+        "stdout": "[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]\n",
+        "stderr": "",
+        "runtime_ms": 17.9
+      },
+      "score": 78.5,
+      "source": "seed",
+      "id": "d1b8272a",
+      "created_at": "2026-10-06T03:19:40",
+      "updated_at": "2026-10-06T03:19:40"
+    },
+    {
+      "title": "Filter even numbers",
+      "category": "Performance",
+      "code": "def evens(nums):\n    result = []\n    for n in nums:\n        if n % 2 == 0:\n            result.append(n)\n    return result\n\nprint(evens(range(10)))\n",
+      "difficulty": "Hard",
+      "explanation": "Defines 1 function(s): `evens(nums)`. Uses 1 loop(s). Branches in 1 place(s). Prints results to the console. Returns a computed value to its caller.",
+      "improved_code": "def evens(nums):\n    \"\"\"Evens.\"\"\"\n    result = [n for n in nums if n % 2 == 0]\n    return result\nprint(evens(range(10)))",
+      "rationale": "- Replaced an append-in-a-loop with a list comprehension.\n- Added a docstring to `evens()`.\n- Note: the rewrite goes through the AST, so comments are not preserved.\n\nTip (Performance): Prefer built-ins and comprehensions; avoid repeated work inside loops.",
+      "status": "Draft",
+      "tags": [
+        "loops",
+        "lists"
+      ],
+      "metrics_before": {
+        "lines": 7,
+        "functions": 1,
+        "complexity": 3,
+        "docstring_coverage": 0.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 5,
+        "functions": 1,
+        "complexity": 2,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "passed",
+        "stdout": "[0, 2, 4, 6, 8]\n",
+        "stderr": "",
+        "runtime_ms": 18.7
+      },
+      "test_improved": {
+        "status": "passed",
+        "stdout": "[0, 2, 4, 6, 8]\n",
+        "stderr": "",
+        "runtime_ms": 17.5
+      },
+      "score": 88.0,
+      "source": "seed",
+      "id": "3ffb3022",
+      "created_at": "2026-10-07T00:38:40",
+      "updated_at": "2026-10-07T00:38:40"
+    },
+    {
+      "title": "Adult age check v4",
+      "category": "Readability",
+      "code": "def is_adult(age):\n    if age >= 18:\n        return True\n    else:\n        return False\n\nprint(is_adult(20), is_adult(12))\n",
+      "difficulty": "Medium",
+      "explanation": "Defines 1 function(s): `is_adult(age)`. Branches in 1 place(s). Prints results to the console. Returns a computed value to its caller.",
+      "improved_code": "def is_adult(age):\n    \"\"\"Is adult.\"\"\"\n    return age >= 18\nprint(is_adult(20), is_adult(12))",
+      "rationale": "- Returned the boolean expression directly instead of if/else True/False.\n- Added a docstring to `is_adult()`.\n- Note: the rewrite goes through the AST, so comments are not preserved.\n\nTip (Readability): Small functions with clear names and docstrings are easier to review.",
+      "status": "Draft",
+      "tags": [
+        "booleans"
+      ],
+      "metrics_before": {
+        "lines": 6,
+        "functions": 1,
+        "complexity": 2,
+        "docstring_coverage": 0.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 4,
+        "functions": 1,
+        "complexity": 1,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "passed",
+        "stdout": "True False\n",
+        "stderr": "",
+        "runtime_ms": 15.6
+      },
+      "test_improved": {
+        "status": "passed",
+        "stdout": "True False\n",
+        "stderr": "",
+        "runtime_ms": 15.8
+      },
+      "score": 88.0,
+      "source": "seed",
+      "id": "a8da6f92",
+      "created_at": "2026-10-07T09:37:40",
+      "updated_at": "2026-10-07T09:37:40"
+    },
+    {
+      "title": "Word frequency counter v2",
+      "category": "Readability",
+      "code": "def count_words(text):\n    counts = {}\n    for w in text.split():\n        if w in counts:\n            counts[w] = counts[w] + 1\n        else:\n            counts[w] = 1\n    return counts\n\nprint(count_words('a b a c b a'))\n",
+      "difficulty": "Medium",
+      "explanation": "Defines 1 function(s): `count_words(text)`. Uses 1 loop(s). Branches in 1 place(s). Prints results to the console. Returns a computed value to its caller.",
+      "improved_code": "def count_words(text):\n    \"\"\"Count words.\"\"\"\n    counts = {}\n    for w in text.split():\n        if w in counts:\n            counts[w] = counts[w] + 1\n        else:\n            counts[w] = 1\n    return counts\nprint(count_words('a b a c b a'))",
+      "rationale": "- Added a docstring to `count_words()`.\n- Note: the rewrite goes through the AST, so comments are not preserved.\n\nTip (Readability): Small functions with clear names and docstrings are easier to review.",
+      "status": "Documented",
+      "tags": [
+        "dicts",
+        "text"
+      ],
+      "metrics_before": {
+        "lines": 9,
+        "functions": 1,
+        "complexity": 3,
+        "docstring_coverage": 0.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 10,
+        "functions": 1,
+        "complexity": 3,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "passed",
+        "stdout": "{'a': 3, 'b': 2, 'c': 1}\n",
+        "stderr": "",
+        "runtime_ms": 12.5
+      },
+      "test_improved": {
+        "status": "passed",
+        "stdout": "{'a': 3, 'b': 2, 'c': 1}\n",
+        "stderr": "",
+        "runtime_ms": 12.5
+      },
+      "score": 78.5,
+      "source": "seed",
+      "id": "ae903db4",
+      "created_at": "2026-10-10T12:49:40",
+      "updated_at": "2026-10-10T12:49:40"
+    },
+    {
+      "title": "Safe division",
+      "category": "Safety",
+      "code": "def safe_div(a, b):\n    try:\n        return a / b\n    except:\n        return None\n\nprint(safe_div(4, 2), safe_div(1, 0))\n",
+      "difficulty": "Hard",
+      "explanation": "Defines 1 function(s): `safe_div(a, b)`. Handles errors with try/except. Prints results to the console. Returns a computed value to its caller.",
+      "improved_code": "def safe_div(a, b):\n    \"\"\"Safe div.\"\"\"\n    try:\n        return a / b\n    except Exception:\n        return None\nprint(safe_div(4, 2), safe_div(1, 0))",
+      "rationale": "- Replaced bare `except:` with `except Exception:`.\n- Added a docstring to `safe_div()`.\n- Note: the rewrite goes through the AST, so comments are not preserved.\n\nTip (Safety): Never use bare `except:`; catch specific exceptions and avoid eval/exec.",
+      "status": "Draft",
+      "tags": [
+        "errors"
+      ],
+      "metrics_before": {
+        "lines": 6,
+        "functions": 1,
+        "complexity": 2,
+        "docstring_coverage": 0.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 7,
+        "functions": 1,
+        "complexity": 2,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "passed",
+        "stdout": "2.0 None\n",
+        "stderr": "",
+        "runtime_ms": 16.0
+      },
+      "test_improved": {
+        "status": "passed",
+        "stdout": "2.0 None\n",
+        "stderr": "",
+        "runtime_ms": 15.8
+      },
+      "score": 78.5,
+      "source": "seed",
+      "id": "2e056785",
+      "created_at": "2026-10-12T10:19:40",
+      "updated_at": "2026-10-12T10:19:40"
+    },
+    {
+      "title": "Safe division v4",
+      "category": "Safety",
+      "code": "def safe_div(a, b):\n    try:\n        return a / b\n    except:\n        return None\n\nprint(safe_div(4, 2), safe_div(1, 0))\n",
+      "difficulty": "Hard",
+      "explanation": "Defines 1 function(s): `safe_div(a, b)`. Handles errors with try/except. Prints results to the console. Returns a computed value to its caller.",
+      "improved_code": "def safe_div(a, b):\n    \"\"\"Safe div.\"\"\"\n    try:\n        return a / b\n    except Exception:\n        return None\nprint(safe_div(4, 2), safe_div(1, 0))",
+      "rationale": "- Replaced bare `except:` with `except Exception:`.\n- Added a docstring to `safe_div()`.\n- Note: the rewrite goes through the AST, so comments are not preserved.\n\nTip (Safety): Never use bare `except:`; catch specific exceptions and avoid eval/exec.",
+      "status": "Tested",
+      "tags": [
+        "errors"
+      ],
+      "metrics_before": {
+        "lines": 6,
+        "functions": 1,
+        "complexity": 2,
+        "docstring_coverage": 0.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 7,
+        "functions": 1,
+        "complexity": 2,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "passed",
+        "stdout": "2.0 None\n",
+        "stderr": "",
+        "runtime_ms": 15.4
+      },
+      "test_improved": {
+        "status": "passed",
+        "stdout": "2.0 None\n",
+        "stderr": "",
+        "runtime_ms": 18.5
+      },
+      "score": 78.5,
+      "source": "seed",
+      "id": "13137832",
+      "created_at": "2026-10-13T16:15:40",
+      "updated_at": "2026-10-13T16:15:40"
+    },
+    {
+      "title": "Greeting with None check v2",
+      "category": "Style",
+      "code": "def greet(name):\n    if name == None:\n        return 'Hello, stranger'\n    return 'Hello, ' + name\n\nprint(greet(None))\nprint(greet('Ada'))\n",
+      "difficulty": "Medium",
+      "explanation": "Defines 1 function(s): `greet(name)`. Branches in 1 place(s). Prints results to the console. Returns a computed value to its caller.",
+      "improved_code": "def greet(name):\n    \"\"\"Greet.\"\"\"\n    if name is None:\n        return 'Hello, stranger'\n    return 'Hello, ' + name\nprint(greet(None))\nprint(greet('Ada'))",
+      "rationale": "- Compared with None using `is` / `is not` instead of `==` / `!=`.\n- Added a docstring to `greet()`.\n- Note: the rewrite goes through the AST, so comments are not preserved.\n\nTip (Style): Follow PEP 8 and PEP 20: compare with None using `is`, return booleans directly.",
+      "status": "Documented",
+      "tags": [
+        "none",
+        "pep8"
+      ],
+      "metrics_before": {
+        "lines": 6,
+        "functions": 1,
+        "complexity": 2,
+        "docstring_coverage": 0.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 7,
+        "functions": 1,
+        "complexity": 2,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "passed",
+        "stdout": "Hello, stranger\nHello, Ada\n",
+        "stderr": "",
+        "runtime_ms": 11.6
+      },
+      "test_improved": {
+        "status": "passed",
+        "stdout": "Hello, stranger\nHello, Ada\n",
+        "stderr": "",
+        "runtime_ms": 11.6
+      },
+      "score": 78.5,
+      "source": "seed",
+      "id": "f43687f2",
+      "created_at": "2026-10-14T21:17:40",
+      "updated_at": "2026-10-14T21:17:40"
+    },
+    {
+      "title": "Word frequency counter v4",
+      "category": "Readability",
+      "code": "def count_words(text):\n    counts = {}\n    for w in text.split():\n        if w in counts:\n            counts[w] = counts[w] + 1\n        else:\n            counts[w] = 1\n    return counts\n\nprint(count_words('a b a c b a'))\n",
+      "difficulty": "Hard",
+      "explanation": "Defines 1 function(s): `count_words(text)`. Uses 1 loop(s). Branches in 1 place(s). Prints results to the console. Returns a computed value to its caller.",
+      "improved_code": "def count_words(text):\n    \"\"\"Count words.\"\"\"\n    counts = {}\n    for w in text.split():\n        if w in counts:\n            counts[w] = counts[w] + 1\n        else:\n            counts[w] = 1\n    return counts\nprint(count_words('a b a c b a'))",
+      "rationale": "- Added a docstring to `count_words()`.\n- Note: the rewrite goes through the AST, so comments are not preserved.\n\nTip (Readability): Small functions with clear names and docstrings are easier to review.",
+      "status": "Documented",
+      "tags": [
+        "dicts",
+        "text"
+      ],
+      "metrics_before": {
+        "lines": 9,
+        "functions": 1,
+        "complexity": 3,
+        "docstring_coverage": 0.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 10,
+        "functions": 1,
+        "complexity": 3,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "passed",
+        "stdout": "{'a': 3, 'b': 2, 'c': 1}\n",
+        "stderr": "",
+        "runtime_ms": 15.6
+      },
+      "test_improved": {
+        "status": "passed",
+        "stdout": "{'a': 3, 'b': 2, 'c': 1}\n",
+        "stderr": "",
+        "runtime_ms": 22.0
+      },
+      "score": 78.5,
+      "source": "seed",
+      "id": "b69529d6",
+      "created_at": "2026-10-15T22:22:40",
+      "updated_at": "2026-10-15T22:22:40"
+    },
+    {
+      "title": "Safe division v3",
+      "category": "Safety",
+      "code": "def safe_div(a, b):\n    try:\n        return a / b\n    except:\n        return None\n\nprint(safe_div(4, 2), safe_div(1, 0))\n",
+      "difficulty": "Hard",
+      "explanation": "Defines 1 function(s): `safe_div(a, b)`. Handles errors with try/except. Prints results to the console. Returns a computed value to its caller.",
+      "improved_code": "def safe_div(a, b):\n    \"\"\"Safe div.\"\"\"\n    try:\n        return a / b\n    except Exception:\n        return None\nprint(safe_div(4, 2), safe_div(1, 0))",
+      "rationale": "- Replaced bare `except:` with `except Exception:`.\n- Added a docstring to `safe_div()`.\n- Note: the rewrite goes through the AST, so comments are not preserved.\n\nTip (Safety): Never use bare `except:`; catch specific exceptions and avoid eval/exec.",
+      "status": "Tested",
+      "tags": [
+        "errors"
+      ],
+      "metrics_before": {
+        "lines": 6,
+        "functions": 1,
+        "complexity": 2,
+        "docstring_coverage": 0.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 7,
+        "functions": 1,
+        "complexity": 2,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "passed",
+        "stdout": "2.0 None\n",
+        "stderr": "",
+        "runtime_ms": 17.7
+      },
+      "test_improved": {
+        "status": "passed",
+        "stdout": "2.0 None\n",
+        "stderr": "",
+        "runtime_ms": 17.0
+      },
+      "score": 78.5,
+      "source": "seed",
+      "id": "d92cb59e",
+      "created_at": "2026-10-16T18:56:40",
+      "updated_at": "2026-10-16T18:56:40"
+    },
+    {
+      "title": "Recursive Fibonacci",
+      "category": "Performance",
+      "code": "def fib(n):\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nprint([fib(i) for i in range(12)])\n",
+      "difficulty": "Medium",
+      "explanation": "Defines 1 function(s): `fib(n)`. Branches in 1 place(s). Prints results to the console. Returns a computed value to its caller.",
+      "improved_code": "def fib(n):\n    \"\"\"Fib.\"\"\"\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\nprint([fib(i) for i in range(12)])",
+      "rationale": "- Added a docstring to `fib()`.\n- Note: the rewrite goes through the AST, so comments are not preserved.\n\nTip (Performance): Prefer built-ins and comprehensions; avoid repeated work inside loops.",
+      "status": "Tested",
+      "tags": [
+        "recursion"
+      ],
+      "metrics_before": {
+        "lines": 5,
+        "functions": 1,
+        "complexity": 3,
+        "docstring_coverage": 0.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 6,
+        "functions": 1,
+        "complexity": 3,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "passed",
+        "stdout": "[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]\n",
+        "stderr": "",
+        "runtime_ms": 16.5
+      },
+      "test_improved": {
+        "status": "passed",
+        "stdout": "[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]\n",
+        "stderr": "",
+        "runtime_ms": 16.3
+      },
+      "score": 78.5,
+      "source": "seed",
+      "id": "16db6111",
+      "created_at": "2026-10-17T00:02:40",
+      "updated_at": "2026-10-17T00:02:40"
+    },
+    {
+      "title": "Greeting with None check v3",
+      "category": "Style",
+      "code": "def greet(name):\n    if name == None:\n        return 'Hello, stranger'\n    return 'Hello, ' + name\n\nprint(greet(None))\nprint(greet('Ada'))\n",
+      "difficulty": "Easy",
+      "explanation": "Defines 1 function(s): `greet(name)`. Branches in 1 place(s). Prints results to the console. Returns a computed value to its caller.",
+      "improved_code": "def greet(name):\n    \"\"\"Greet.\"\"\"\n    if name is None:\n        return 'Hello, stranger'\n    return 'Hello, ' + name\nprint(greet(None))\nprint(greet('Ada'))",
+      "rationale": "- Compared with None using `is` / `is not` instead of `==` / `!=`.\n- Added a docstring to `greet()`.\n- Note: the rewrite goes through the AST, so comments are not preserved.\n\nTip (Style): Follow PEP 8 and PEP 20: compare with None using `is`, return booleans directly.",
+      "status": "Documented",
+      "tags": [
+        "none",
+        "pep8"
+      ],
+      "metrics_before": {
+        "lines": 6,
+        "functions": 1,
+        "complexity": 2,
+        "docstring_coverage": 0.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 7,
+        "functions": 1,
+        "complexity": 2,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "passed",
+        "stdout": "Hello, stranger\nHello, Ada\n",
+        "stderr": "",
+        "runtime_ms": 13.4
+      },
+      "test_improved": {
+        "status": "passed",
+        "stdout": "Hello, stranger\nHello, Ada\n",
+        "stderr": "",
+        "runtime_ms": 12.8
+      },
+      "score": 78.5,
+      "source": "seed",
+      "id": "ff95da6d",
+      "created_at": "2026-10-17T10:33:40",
+      "updated_at": "2026-10-17T10:33:40"
+    },
+    {
+      "title": "Pair sum finder v4",
+      "category": "Performance",
+      "code": "def find_pairs(nums, target):\n    pairs = []\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):\n            if nums[i] + nums[j] == target:\n                pairs.append((nums[i], nums[j]))\n    return pairs\n\nprint(find_pairs([1, 2, 3, 4, 5], 6))\n",
+      "difficulty": "Easy",
+      "explanation": "Defines 1 function(s): `find_pairs(nums, target)`. Uses 2 loop(s), including nested iteration (roughly quadratic work). Branches in 1 place(s). Prints results to the console. Returns a computed value to its caller.",
+      "improved_code": "def find_pairs(nums, target):\n    \"\"\"Find pairs.\"\"\"\n    pairs = []\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):\n            if nums[i] + nums[j] == target:\n                pairs.append((nums[i], nums[j]))\n    return pairs\nprint(find_pairs([1, 2, 3, 4, 5], 6))",
+      "rationale": "- Added a docstring to `find_pairs()`.\n- Note: the rewrite goes through the AST, so comments are not preserved.\n\nTip (Performance): Prefer built-ins and comprehensions; avoid repeated work inside loops.",
+      "status": "Tested",
+      "tags": [
+        "nested-loops"
+      ],
+      "metrics_before": {
+        "lines": 8,
+        "functions": 1,
+        "complexity": 4,
+        "docstring_coverage": 0.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 9,
+        "functions": 1,
+        "complexity": 4,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "passed",
+        "stdout": "[(1, 5), (2, 4)]\n",
+        "stderr": "",
+        "runtime_ms": 24.4
+      },
+      "test_improved": {
+        "status": "passed",
+        "stdout": "[(1, 5), (2, 4)]\n",
+        "stderr": "",
+        "runtime_ms": 17.2
+      },
+      "score": 78.5,
+      "source": "seed",
+      "id": "f540597d",
+      "created_at": "2026-10-18T06:48:40",
+      "updated_at": "2026-10-18T06:48:40"
+    },
+    {
+      "title": "Hello script v3",
+      "category": "Style",
+      "code": "print('hello world')\n",
+      "difficulty": "Hard",
+      "explanation": "Prints results to the console.",
+      "improved_code": "print('hello world')\n",
+      "rationale": "- No safe automatic improvement found; the code already follows the common patterns.\n\nTip (Style): Follow PEP 8 and PEP 20: compare with None using `is`, return booleans directly.",
+      "status": "Tested",
+      "tags": [
+        "script"
+      ],
+      "metrics_before": {
+        "lines": 1,
+        "functions": 0,
+        "complexity": 1,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 1,
+        "functions": 0,
+        "complexity": 1,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "passed",
+        "stdout": "hello world\n",
+        "stderr": "",
+        "runtime_ms": 17.2
+      },
+      "test_improved": {
+        "status": "passed",
+        "stdout": "hello world\n",
+        "stderr": "",
+        "runtime_ms": 16.3
+      },
+      "score": 60.0,
+      "source": "seed",
+      "id": "245c4a1d",
+      "created_at": "2026-10-19T08:10:40",
+      "updated_at": "2026-10-19T08:10:40"
+    },
+    {
+      "title": "Average of empty list v2",
+      "category": "Bug Fix",
+      "code": "def average(nums):\n    return sum(nums) / len(nums)\n\nprint(average([1, 2, 3]))\nprint(average([]))\n",
+      "difficulty": "Hard",
+      "explanation": "Defines 1 function(s): `average(nums)`. Prints results to the console. Returns a computed value to its caller.",
+      "improved_code": "def average(nums):\n    \"\"\"Average.\"\"\"\n    return sum(nums) / len(nums)\nprint(average([1, 2, 3]))\nprint(average([]))",
+      "rationale": "- Added a docstring to `average()`.\n- Note: the rewrite goes through the AST, so comments are not preserved.\n\nTip (Bug Fix): Add guard clauses for empty or invalid input before computing.",
+      "status": "Draft",
+      "tags": [
+        "edge-case",
+        "zerodivision"
+      ],
+      "metrics_before": {
+        "lines": 4,
+        "functions": 1,
+        "complexity": 1,
+        "docstring_coverage": 0.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 5,
+        "functions": 1,
+        "complexity": 1,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "failed",
+        "stdout": "2.0\n",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\n  File \"<string>\", line 2, in average\nZeroDivisionError: division by zero\n",
+        "runtime_ms": 12.1
+      },
+      "test_improved": {
+        "status": "failed",
+        "stdout": "2.0\n",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\n  File \"<string>\", line 3, in average\nZeroDivisionError: division by zero\n",
+        "runtime_ms": 13.5
+      },
+      "score": 58.5,
+      "source": "seed",
+      "id": "3dcdb5ec",
+      "created_at": "2026-10-19T09:38:40",
+      "updated_at": "2026-10-19T09:38:40"
+    },
+    {
+      "title": "Filter even numbers v4",
+      "category": "Performance",
+      "code": "def evens(nums):\n    result = []\n    for n in nums:\n        if n % 2 == 0:\n            result.append(n)\n    return result\n\nprint(evens(range(10)))\n",
+      "difficulty": "Hard",
+      "explanation": "Defines 1 function(s): `evens(nums)`. Uses 1 loop(s). Branches in 1 place(s). Prints results to the console. Returns a computed value to its caller.",
+      "improved_code": "def evens(nums):\n    \"\"\"Evens.\"\"\"\n    result = [n for n in nums if n % 2 == 0]\n    return result\nprint(evens(range(10)))",
+      "rationale": "- Replaced an append-in-a-loop with a list comprehension.\n- Added a docstring to `evens()`.\n- Note: the rewrite goes through the AST, so comments are not preserved.\n\nTip (Performance): Prefer built-ins and comprehensions; avoid repeated work inside loops.",
+      "status": "Draft",
+      "tags": [
+        "loops",
+        "lists"
+      ],
+      "metrics_before": {
+        "lines": 7,
+        "functions": 1,
+        "complexity": 3,
+        "docstring_coverage": 0.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 5,
+        "functions": 1,
+        "complexity": 2,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "passed",
+        "stdout": "[0, 2, 4, 6, 8]\n",
+        "stderr": "",
+        "runtime_ms": 18.0
+      },
+      "test_improved": {
+        "status": "passed",
+        "stdout": "[0, 2, 4, 6, 8]\n",
+        "stderr": "",
+        "runtime_ms": 15.7
+      },
+      "score": 88.0,
+      "source": "seed",
+      "id": "8802eff2",
+      "created_at": "2026-10-20T00:04:40",
+      "updated_at": "2026-10-20T00:04:40"
+    },
+    {
+      "title": "Squares list",
+      "category": "Performance",
+      "code": "def squares(n):\n    out = []\n    for i in range(n):\n        out.append(i * i)\n    return out\n\nprint(squares(6))\n",
+      "difficulty": "Easy",
+      "explanation": "Defines 1 function(s): `squares(n)`. Uses 1 loop(s). Prints results to the console. Returns a computed value to its caller.",
+      "improved_code": "def squares(n):\n    \"\"\"Squares.\"\"\"\n    out = [i * i for i in range(n)]\n    return out\nprint(squares(6))",
+      "rationale": "- Replaced an append-in-a-loop with a list comprehension.\n- Added a docstring to `squares()`.\n- Note: the rewrite goes through the AST, so comments are not preserved.\n\nTip (Performance): Prefer built-ins and comprehensions; avoid repeated work inside loops.",
+      "status": "Tested",
+      "tags": [
+        "loops",
+        "comprehension"
+      ],
+      "metrics_before": {
+        "lines": 6,
+        "functions": 1,
+        "complexity": 2,
+        "docstring_coverage": 0.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 5,
+        "functions": 1,
+        "complexity": 2,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "passed",
+        "stdout": "[0, 1, 4, 9, 16, 25]\n",
+        "stderr": "",
+        "runtime_ms": 16.0
+      },
+      "test_improved": {
+        "status": "passed",
+        "stdout": "[0, 1, 4, 9, 16, 25]\n",
+        "stderr": "",
+        "runtime_ms": 16.3
+      },
+      "score": 81.5,
+      "source": "seed",
+      "id": "6fef5c58",
+      "created_at": "2026-10-21T13:52:40",
+      "updated_at": "2026-10-21T13:52:40"
+    },
+    {
+      "title": "Squares list v4",
+      "category": "Performance",
+      "code": "def squares(n):\n    out = []\n    for i in range(n):\n        out.append(i * i)\n    return out\n\nprint(squares(6))\n",
+      "difficulty": "Hard",
+      "explanation": "Defines 1 function(s): `squares(n)`. Uses 1 loop(s). Prints results to the console. Returns a computed value to its caller.",
+      "improved_code": "def squares(n):\n    \"\"\"Squares.\"\"\"\n    out = [i * i for i in range(n)]\n    return out\nprint(squares(6))",
+      "rationale": "- Replaced an append-in-a-loop with a list comprehension.\n- Added a docstring to `squares()`.\n- Note: the rewrite goes through the AST, so comments are not preserved.\n\nTip (Performance): Prefer built-ins and comprehensions; avoid repeated work inside loops.",
+      "status": "Documented",
+      "tags": [
+        "loops",
+        "comprehension"
+      ],
+      "metrics_before": {
+        "lines": 6,
+        "functions": 1,
+        "complexity": 2,
+        "docstring_coverage": 0.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 5,
+        "functions": 1,
+        "complexity": 2,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "passed",
+        "stdout": "[0, 1, 4, 9, 16, 25]\n",
+        "stderr": "",
+        "runtime_ms": 15.2
+      },
+      "test_improved": {
+        "status": "passed",
+        "stdout": "[0, 1, 4, 9, 16, 25]\n",
+        "stderr": "",
+        "runtime_ms": 15.3
+      },
+      "score": 81.5,
+      "source": "seed",
+      "id": "f713efc6",
+      "created_at": "2026-10-22T04:58:40",
+      "updated_at": "2026-10-22T04:58:40"
+    },
+    {
+      "title": "Safe division v2",
+      "category": "Safety",
+      "code": "def safe_div(a, b):\n    try:\n        return a / b\n    except:\n        return None\n\nprint(safe_div(4, 2), safe_div(1, 0))\n",
+      "difficulty": "Easy",
+      "explanation": "Defines 1 function(s): `safe_div(a, b)`. Handles errors with try/except. Prints results to the console. Returns a computed value to its caller.",
+      "improved_code": "def safe_div(a, b):\n    \"\"\"Safe div.\"\"\"\n    try:\n        return a / b\n    except Exception:\n        return None\nprint(safe_div(4, 2), safe_div(1, 0))",
+      "rationale": "- Replaced bare `except:` with `except Exception:`.\n- Added a docstring to `safe_div()`.\n- Note: the rewrite goes through the AST, so comments are not preserved.\n\nTip (Safety): Never use bare `except:`; catch specific exceptions and avoid eval/exec.",
+      "status": "Tested",
+      "tags": [
+        "errors"
+      ],
+      "metrics_before": {
+        "lines": 6,
+        "functions": 1,
+        "complexity": 2,
+        "docstring_coverage": 0.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 7,
+        "functions": 1,
+        "complexity": 2,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "passed",
+        "stdout": "2.0 None\n",
+        "stderr": "",
+        "runtime_ms": 12.6
+      },
+      "test_improved": {
+        "status": "passed",
+        "stdout": "2.0 None\n",
+        "stderr": "",
+        "runtime_ms": 12.3
+      },
+      "score": 78.5,
+      "source": "seed",
+      "id": "a0c03252",
+      "created_at": "2026-10-24T12:00:40",
+      "updated_at": "2026-10-24T12:00:40"
+    },
+    {
+      "title": "Adult age check",
+      "category": "Readability",
+      "code": "def is_adult(age):\n    if age >= 18:\n        return True\n    else:\n        return False\n\nprint(is_adult(20), is_adult(12))\n",
+      "difficulty": "Hard",
+      "explanation": "Defines 1 function(s): `is_adult(age)`. Branches in 1 place(s). Prints results to the console. Returns a computed value to its caller.",
+      "improved_code": "def is_adult(age):\n    \"\"\"Is adult.\"\"\"\n    return age >= 18\nprint(is_adult(20), is_adult(12))",
+      "rationale": "- Returned the boolean expression directly instead of if/else True/False.\n- Added a docstring to `is_adult()`.\n- Note: the rewrite goes through the AST, so comments are not preserved.\n\nTip (Readability): Small functions with clear names and docstrings are easier to review.",
+      "status": "Draft",
+      "tags": [
+        "booleans"
+      ],
+      "metrics_before": {
+        "lines": 6,
+        "functions": 1,
+        "complexity": 2,
+        "docstring_coverage": 0.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 4,
+        "functions": 1,
+        "complexity": 1,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "passed",
+        "stdout": "True False\n",
+        "stderr": "",
+        "runtime_ms": 15.9
+      },
+      "test_improved": {
+        "status": "passed",
+        "stdout": "True False\n",
+        "stderr": "",
+        "runtime_ms": 16.6
+      },
+      "score": 88.0,
+      "source": "seed",
+      "id": "0207ffee",
+      "created_at": "2026-10-27T07:52:40",
+      "updated_at": "2026-10-27T07:52:40"
+    },
+    {
+      "title": "Adult age check v3",
+      "category": "Readability",
+      "code": "def is_adult(age):\n    if age >= 18:\n        return True\n    else:\n        return False\n\nprint(is_adult(20), is_adult(12))\n",
+      "difficulty": "Easy",
+      "explanation": "Defines 1 function(s): `is_adult(age)`. Branches in 1 place(s). Prints results to the console. Returns a computed value to its caller.",
+      "improved_code": "def is_adult(age):\n    \"\"\"Is adult.\"\"\"\n    return age >= 18\nprint(is_adult(20), is_adult(12))",
+      "rationale": "- Returned the boolean expression directly instead of if/else True/False.\n- Added a docstring to `is_adult()`.\n- Note: the rewrite goes through the AST, so comments are not preserved.\n\nTip (Readability): Small functions with clear names and docstrings are easier to review.",
+      "status": "Documented",
+      "tags": [
+        "booleans"
+      ],
+      "metrics_before": {
+        "lines": 6,
+        "functions": 1,
+        "complexity": 2,
+        "docstring_coverage": 0.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 4,
+        "functions": 1,
+        "complexity": 1,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "passed",
+        "stdout": "True False\n",
+        "stderr": "",
+        "runtime_ms": 11.9
+      },
+      "test_improved": {
+        "status": "passed",
+        "stdout": "True False\n",
+        "stderr": "",
+        "runtime_ms": 12.0
+      },
+      "score": 88.0,
+      "source": "seed",
+      "id": "5c418962",
+      "created_at": "2026-10-28T12:24:40",
+      "updated_at": "2026-10-28T12:24:40"
+    },
+    {
+      "title": "Boundary: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "category": "Performance",
+      "code": "def evens(nums):\n    result = []\n    for n in nums:\n        if n % 2 == 0:\n            result.append(n)\n    return result\n\nprint(evens(range(10)))\n",
+      "difficulty": "Easy",
+      "explanation": "Defines 1 function(s): `evens(nums)`. Uses 1 loop(s). Branches in 1 place(s). Prints results to the console. Returns a computed value to its caller.",
+      "improved_code": "def evens(nums):\n    \"\"\"Evens.\"\"\"\n    result = [n for n in nums if n % 2 == 0]\n    return result\nprint(evens(range(10)))",
+      "rationale": "- Replaced an append-in-a-loop with a list comprehension.\n- Added a docstring to `evens()`.\n- Note: the rewrite goes through the AST, so comments are not preserved.\n\nTip (Performance): Prefer built-ins and comprehensions; avoid repeated work inside loops.",
+      "status": "Documented",
+      "tags": [
+        "loops",
+        "lists"
+      ],
+      "metrics_before": {
+        "lines": 7,
+        "functions": 1,
+        "complexity": 3,
+        "docstring_coverage": 0.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 5,
+        "functions": 1,
+        "complexity": 2,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "passed",
+        "stdout": "[0, 2, 4, 6, 8]\n",
+        "stderr": "",
+        "runtime_ms": 11.6
+      },
+      "test_improved": {
+        "status": "passed",
+        "stdout": "[0, 2, 4, 6, 8]\n",
+        "stderr": "",
+        "runtime_ms": 11.6
+      },
+      "score": 88.0,
+      "source": "seed",
+      "id": "ce9def88",
+      "created_at": "2026-10-29T00:49:40",
+      "updated_at": "2026-10-29T00:49:40"
+    },
+    {
+      "title": "Pair sum finder v3",
+      "category": "Performance",
+      "code": "def find_pairs(nums, target):\n    pairs = []\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):\n            if nums[i] + nums[j] == target:\n                pairs.append((nums[i], nums[j]))\n    return pairs\n\nprint(find_pairs([1, 2, 3, 4, 5], 6))\n",
+      "difficulty": "Hard",
+      "explanation": "Defines 1 function(s): `find_pairs(nums, target)`. Uses 2 loop(s), including nested iteration (roughly quadratic work). Branches in 1 place(s). Prints results to the console. Returns a computed value to its caller.",
+      "improved_code": "def find_pairs(nums, target):\n    \"\"\"Find pairs.\"\"\"\n    pairs = []\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):\n            if nums[i] + nums[j] == target:\n                pairs.append((nums[i], nums[j]))\n    return pairs\nprint(find_pairs([1, 2, 3, 4, 5], 6))",
+      "rationale": "- Added a docstring to `find_pairs()`.\n- Note: the rewrite goes through the AST, so comments are not preserved.\n\nTip (Performance): Prefer built-ins and comprehensions; avoid repeated work inside loops.",
+      "status": "Draft",
+      "tags": [
+        "nested-loops"
+      ],
+      "metrics_before": {
+        "lines": 8,
+        "functions": 1,
+        "complexity": 4,
+        "docstring_coverage": 0.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 9,
+        "functions": 1,
+        "complexity": 4,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "passed",
+        "stdout": "[(1, 5), (2, 4)]\n",
+        "stderr": "",
+        "runtime_ms": 16.2
+      },
+      "test_improved": {
+        "status": "passed",
+        "stdout": "[(1, 5), (2, 4)]\n",
+        "stderr": "",
+        "runtime_ms": 18.0
+      },
+      "score": 78.5,
+      "source": "seed",
+      "id": "b918d9d6",
+      "created_at": "2026-10-29T13:24:40",
+      "updated_at": "2026-10-29T13:24:40"
+    },
+    {
+      "title": "Pair sum finder",
+      "category": "Performance",
+      "code": "def find_pairs(nums, target):\n    pairs = []\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):\n            if nums[i] + nums[j] == target:\n                pairs.append((nums[i], nums[j]))\n    return pairs\n\nprint(find_pairs([1, 2, 3, 4, 5], 6))\n",
+      "difficulty": "Medium",
+      "explanation": "Defines 1 function(s): `find_pairs(nums, target)`. Uses 2 loop(s), including nested iteration (roughly quadratic work). Branches in 1 place(s). Prints results to the console. Returns a computed value to its caller.",
+      "improved_code": "def find_pairs(nums, target):\n    \"\"\"Find pairs.\"\"\"\n    pairs = []\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):\n            if nums[i] + nums[j] == target:\n                pairs.append((nums[i], nums[j]))\n    return pairs\nprint(find_pairs([1, 2, 3, 4, 5], 6))",
+      "rationale": "- Added a docstring to `find_pairs()`.\n- Note: the rewrite goes through the AST, so comments are not preserved.\n\nTip (Performance): Prefer built-ins and comprehensions; avoid repeated work inside loops.",
+      "status": "Draft",
+      "tags": [
+        "nested-loops"
+      ],
+      "metrics_before": {
+        "lines": 8,
+        "functions": 1,
+        "complexity": 4,
+        "docstring_coverage": 0.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 9,
+        "functions": 1,
+        "complexity": 4,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "passed",
+        "stdout": "[(1, 5), (2, 4)]\n",
+        "stderr": "",
+        "runtime_ms": 16.7
+      },
+      "test_improved": {
+        "status": "passed",
+        "stdout": "[(1, 5), (2, 4)]\n",
+        "stderr": "",
+        "runtime_ms": 13.2
+      },
+      "score": 78.5,
+      "source": "seed",
+      "id": "9b0241e0",
+      "created_at": "2026-10-30T05:31:40",
+      "updated_at": "2026-10-30T05:31:40"
+    },
+    {
+      "title": "Abc",
+      "category": "Performance",
+      "code": "def evens(nums):\n    result = []\n    for n in nums:\n        if n % 2 == 0:\n            result.append(n)\n    return result\n\nprint(evens(range(10)))\n",
+      "difficulty": "Medium",
+      "explanation": "Defines 1 function(s): `evens(nums)`. Uses 1 loop(s). Branches in 1 place(s). Prints results to the console. Returns a computed value to its caller.",
+      "improved_code": "def evens(nums):\n    \"\"\"Evens.\"\"\"\n    result = [n for n in nums if n % 2 == 0]\n    return result\nprint(evens(range(10)))",
+      "rationale": "- Replaced an append-in-a-loop with a list comprehension.\n- Added a docstring to `evens()`.\n- Note: the rewrite goes through the AST, so comments are not preserved.\n\nTip (Performance): Prefer built-ins and comprehensions; avoid repeated work inside loops.",
+      "status": "Tested",
+      "tags": [
+        "loops",
+        "lists"
+      ],
+      "metrics_before": {
+        "lines": 7,
+        "functions": 1,
+        "complexity": 3,
+        "docstring_coverage": 0.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 5,
+        "functions": 1,
+        "complexity": 2,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "passed",
+        "stdout": "[0, 2, 4, 6, 8]\n",
+        "stderr": "",
+        "runtime_ms": 11.8
+      },
+      "test_improved": {
+        "status": "passed",
+        "stdout": "[0, 2, 4, 6, 8]\n",
+        "stderr": "",
+        "runtime_ms": 11.8
+      },
+      "score": 88.0,
+      "source": "seed",
+      "id": "d7f0b48d",
+      "created_at": "2026-10-30T06:18:40",
+      "updated_at": "2026-10-30T06:18:40"
+    },
+    {
+      "title": "Average of empty list v4",
+      "category": "Bug Fix",
+      "code": "def average(nums):\n    return sum(nums) / len(nums)\n\nprint(average([1, 2, 3]))\nprint(average([]))\n",
+      "difficulty": "Easy",
+      "explanation": "Defines 1 function(s): `average(nums)`. Prints results to the console. Returns a computed value to its caller.",
+      "improved_code": "def average(nums):\n    \"\"\"Average.\"\"\"\n    return sum(nums) / len(nums)\nprint(average([1, 2, 3]))\nprint(average([]))",
+      "rationale": "- Added a docstring to `average()`.\n- Note: the rewrite goes through the AST, so comments are not preserved.\n\nTip (Bug Fix): Add guard clauses for empty or invalid input before computing.",
+      "status": "Draft",
+      "tags": [
+        "edge-case",
+        "zerodivision"
+      ],
+      "metrics_before": {
+        "lines": 4,
+        "functions": 1,
+        "complexity": 1,
+        "docstring_coverage": 0.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 5,
+        "functions": 1,
+        "complexity": 1,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "failed",
+        "stdout": "2.0\n",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\n  File \"<string>\", line 2, in average\nZeroDivisionError: division by zero\n",
+        "runtime_ms": 17.0
+      },
+      "test_improved": {
+        "status": "failed",
+        "stdout": "2.0\n",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\n  File \"<string>\", line 3, in average\nZeroDivisionError: division by zero\n",
+        "runtime_ms": 16.1
+      },
+      "score": 58.5,
+      "source": "seed",
+      "id": "5cff2ffd",
+      "created_at": "2026-10-30T23:38:40",
+      "updated_at": "2026-10-30T23:38:40"
+    },
+    {
+      "title": "Recursive Fibonacci v2",
+      "category": "Performance",
+      "code": "def fib(n):\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nprint([fib(i) for i in range(12)])\n",
+      "difficulty": "Medium",
+      "explanation": "Defines 1 function(s): `fib(n)`. Branches in 1 place(s). Prints results to the console. Returns a computed value to its caller.",
+      "improved_code": "def fib(n):\n    \"\"\"Fib.\"\"\"\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\nprint([fib(i) for i in range(12)])",
+      "rationale": "- Added a docstring to `fib()`.\n- Note: the rewrite goes through the AST, so comments are not preserved.\n\nTip (Performance): Prefer built-ins and comprehensions; avoid repeated work inside loops.",
+      "status": "Draft",
+      "tags": [
+        "recursion"
+      ],
+      "metrics_before": {
+        "lines": 5,
+        "functions": 1,
+        "complexity": 3,
+        "docstring_coverage": 0.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 6,
+        "functions": 1,
+        "complexity": 3,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "passed",
+        "stdout": "[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]\n",
+        "stderr": "",
+        "runtime_ms": 13.6
+      },
+      "test_improved": {
+        "status": "passed",
+        "stdout": "[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]\n",
+        "stderr": "",
+        "runtime_ms": 15.7
+      },
+      "score": 78.5,
+      "source": "seed",
+      "id": "19230982",
+      "created_at": "2026-11-01T02:11:40",
+      "updated_at": "2026-11-01T02:11:40"
+    },
+    {
+      "title": "Hello script v2",
+      "category": "Style",
+      "code": "print('hello world')\n",
+      "difficulty": "Hard",
+      "explanation": "Prints results to the console.",
+      "improved_code": "print('hello world')\n",
+      "rationale": "- No safe automatic improvement found; the code already follows the common patterns.\n\nTip (Style): Follow PEP 8 and PEP 20: compare with None using `is`, return booleans directly.",
+      "status": "Tested",
+      "tags": [
+        "script"
+      ],
+      "metrics_before": {
+        "lines": 1,
+        "functions": 0,
+        "complexity": 1,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 1,
+        "functions": 0,
+        "complexity": 1,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "passed",
+        "stdout": "hello world\n",
+        "stderr": "",
+        "runtime_ms": 11.7
+      },
+      "test_improved": {
+        "status": "passed",
+        "stdout": "hello world\n",
+        "stderr": "",
+        "runtime_ms": 11.6
+      },
+      "score": 60.0,
+      "source": "seed",
+      "id": "0e85ea86",
+      "created_at": "2026-11-03T07:39:40",
+      "updated_at": "2026-11-03T07:39:40"
+    },
+    {
+      "title": "Greeting with None check v4",
+      "category": "Style",
+      "code": "def greet(name):\n    if name == None:\n        return 'Hello, stranger'\n    return 'Hello, ' + name\n\nprint(greet(None))\nprint(greet('Ada'))\n",
+      "difficulty": "Hard",
+      "explanation": "Defines 1 function(s): `greet(name)`. Branches in 1 place(s). Prints results to the console. Returns a computed value to its caller.",
+      "improved_code": "def greet(name):\n    \"\"\"Greet.\"\"\"\n    if name is None:\n        return 'Hello, stranger'\n    return 'Hello, ' + name\nprint(greet(None))\nprint(greet('Ada'))",
+      "rationale": "- Compared with None using `is` / `is not` instead of `==` / `!=`.\n- Added a docstring to `greet()`.\n- Note: the rewrite goes through the AST, so comments are not preserved.\n\nTip (Style): Follow PEP 8 and PEP 20: compare with None using `is`, return booleans directly.",
+      "status": "Tested",
+      "tags": [
+        "none",
+        "pep8"
+      ],
+      "metrics_before": {
+        "lines": 6,
+        "functions": 1,
+        "complexity": 2,
+        "docstring_coverage": 0.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 7,
+        "functions": 1,
+        "complexity": 2,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "passed",
+        "stdout": "Hello, stranger\nHello, Ada\n",
+        "stderr": "",
+        "runtime_ms": 17.0
+      },
+      "test_improved": {
+        "status": "passed",
+        "stdout": "Hello, stranger\nHello, Ada\n",
+        "stderr": "",
+        "runtime_ms": 15.4
+      },
+      "score": 78.5,
+      "source": "seed",
+      "id": "552e59c2",
+      "created_at": "2026-11-04T19:43:40",
+      "updated_at": "2026-11-04T19:43:40"
+    },
+    {
+      "title": "Pair sum finder v2",
+      "category": "Performance",
+      "code": "def find_pairs(nums, target):\n    pairs = []\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):\n            if nums[i] + nums[j] == target:\n                pairs.append((nums[i], nums[j]))\n    return pairs\n\nprint(find_pairs([1, 2, 3, 4, 5], 6))\n",
+      "difficulty": "Easy",
+      "explanation": "Defines 1 function(s): `find_pairs(nums, target)`. Uses 2 loop(s), including nested iteration (roughly quadratic work). Branches in 1 place(s). Prints results to the console. Returns a computed value to its caller.",
+      "improved_code": "def find_pairs(nums, target):\n    \"\"\"Find pairs.\"\"\"\n    pairs = []\n    for i in range(len(nums)):\n        for j in range(i + 1, len(nums)):\n            if nums[i] + nums[j] == target:\n                pairs.append((nums[i], nums[j]))\n    return pairs\nprint(find_pairs([1, 2, 3, 4, 5], 6))",
+      "rationale": "- Added a docstring to `find_pairs()`.\n- Note: the rewrite goes through the AST, so comments are not preserved.\n\nTip (Performance): Prefer built-ins and comprehensions; avoid repeated work inside loops.",
+      "status": "Tested",
+      "tags": [
+        "nested-loops"
+      ],
+      "metrics_before": {
+        "lines": 8,
+        "functions": 1,
+        "complexity": 4,
+        "docstring_coverage": 0.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 9,
+        "functions": 1,
+        "complexity": 4,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "passed",
+        "stdout": "[(1, 5), (2, 4)]\n",
+        "stderr": "",
+        "runtime_ms": 13.3
+      },
+      "test_improved": {
+        "status": "passed",
+        "stdout": "[(1, 5), (2, 4)]\n",
+        "stderr": "",
+        "runtime_ms": 15.6
+      },
+      "score": 78.5,
+      "source": "seed",
+      "id": "bd1cf06e",
+      "created_at": "2026-11-05T12:09:40",
+      "updated_at": "2026-11-05T12:09:40"
+    },
+    {
+      "title": "Squares list v3",
+      "category": "Performance",
+      "code": "def squares(n):\n    out = []\n    for i in range(n):\n        out.append(i * i)\n    return out\n\nprint(squares(6))\n",
+      "difficulty": "Easy",
+      "explanation": "Defines 1 function(s): `squares(n)`. Uses 1 loop(s). Prints results to the console. Returns a computed value to its caller.",
+      "improved_code": "def squares(n):\n    \"\"\"Squares.\"\"\"\n    out = [i * i for i in range(n)]\n    return out\nprint(squares(6))",
+      "rationale": "- Replaced an append-in-a-loop with a list comprehension.\n- Added a docstring to `squares()`.\n- Note: the rewrite goes through the AST, so comments are not preserved.\n\nTip (Performance): Prefer built-ins and comprehensions; avoid repeated work inside loops.",
+      "status": "Tested",
+      "tags": [
+        "loops",
+        "comprehension"
+      ],
+      "metrics_before": {
+        "lines": 6,
+        "functions": 1,
+        "complexity": 2,
+        "docstring_coverage": 0.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 5,
+        "functions": 1,
+        "complexity": 2,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "passed",
+        "stdout": "[0, 1, 4, 9, 16, 25]\n",
+        "stderr": "",
+        "runtime_ms": 13.5
+      },
+      "test_improved": {
+        "status": "passed",
+        "stdout": "[0, 1, 4, 9, 16, 25]\n",
+        "stderr": "",
+        "runtime_ms": 16.7
+      },
+      "score": 81.5,
+      "source": "seed",
+      "id": "45edcf86",
+      "created_at": "2026-11-07T09:18:40",
+      "updated_at": "2026-11-07T09:18:40"
+    },
+    {
+      "title": "Recursive Fibonacci v3",
+      "category": "Performance",
+      "code": "def fib(n):\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nprint([fib(i) for i in range(12)])\n",
+      "difficulty": "Hard",
+      "explanation": "Defines 1 function(s): `fib(n)`. Branches in 1 place(s). Prints results to the console. Returns a computed value to its caller.",
+      "improved_code": "def fib(n):\n    \"\"\"Fib.\"\"\"\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\nprint([fib(i) for i in range(12)])",
+      "rationale": "- Added a docstring to `fib()`.\n- Note: the rewrite goes through the AST, so comments are not preserved.\n\nTip (Performance): Prefer built-ins and comprehensions; avoid repeated work inside loops.",
+      "status": "Tested",
+      "tags": [
+        "recursion"
+      ],
+      "metrics_before": {
+        "lines": 5,
+        "functions": 1,
+        "complexity": 3,
+        "docstring_coverage": 0.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 6,
+        "functions": 1,
+        "complexity": 3,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "passed",
+        "stdout": "[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]\n",
+        "stderr": "",
+        "runtime_ms": 17.1
+      },
+      "test_improved": {
+        "status": "passed",
+        "stdout": "[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]\n",
+        "stderr": "",
+        "runtime_ms": 11.9
+      },
+      "score": 78.5,
+      "source": "seed",
+      "id": "4bb320cd",
+      "created_at": "2026-11-09T04:21:40",
+      "updated_at": "2026-11-09T04:21:40"
+    },
+    {
+      "title": "Word frequency counter",
+      "category": "Readability",
+      "code": "def count_words(text):\n    counts = {}\n    for w in text.split():\n        if w in counts:\n            counts[w] = counts[w] + 1\n        else:\n            counts[w] = 1\n    return counts\n\nprint(count_words('a b a c b a'))\n",
+      "difficulty": "Easy",
+      "explanation": "Defines 1 function(s): `count_words(text)`. Uses 1 loop(s). Branches in 1 place(s). Prints results to the console. Returns a computed value to its caller.",
+      "improved_code": "def count_words(text):\n    \"\"\"Count words.\"\"\"\n    counts = {}\n    for w in text.split():\n        if w in counts:\n            counts[w] = counts[w] + 1\n        else:\n            counts[w] = 1\n    return counts\nprint(count_words('a b a c b a'))",
+      "rationale": "- Added a docstring to `count_words()`.\n- Note: the rewrite goes through the AST, so comments are not preserved.\n\nTip (Readability): Small functions with clear names and docstrings are easier to review.",
+      "status": "Documented",
+      "tags": [
+        "dicts",
+        "text"
+      ],
+      "metrics_before": {
+        "lines": 9,
+        "functions": 1,
+        "complexity": 3,
+        "docstring_coverage": 0.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 10,
+        "functions": 1,
+        "complexity": 3,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "passed",
+        "stdout": "{'a': 3, 'b': 2, 'c': 1}\n",
+        "stderr": "",
+        "runtime_ms": 17.1
+      },
+      "test_improved": {
+        "status": "passed",
+        "stdout": "{'a': 3, 'b': 2, 'c': 1}\n",
+        "stderr": "",
+        "runtime_ms": 16.0
+      },
+      "score": 78.5,
+      "source": "seed",
+      "id": "5f8b6f58",
+      "created_at": "2026-11-12T10:26:40",
+      "updated_at": "2026-11-12T10:26:40"
+    },
+    {
+      "title": "Average of empty list",
+      "category": "Bug Fix",
+      "code": "def average(nums):\n    return sum(nums) / len(nums)\n\nprint(average([1, 2, 3]))\nprint(average([]))\n",
+      "difficulty": "Medium",
+      "explanation": "Defines 1 function(s): `average(nums)`. Prints results to the console. Returns a computed value to its caller.",
+      "improved_code": "def average(nums):\n    \"\"\"Average.\"\"\"\n    return sum(nums) / len(nums)\nprint(average([1, 2, 3]))\nprint(average([]))",
+      "rationale": "- Added a docstring to `average()`.\n- Note: the rewrite goes through the AST, so comments are not preserved.\n\nTip (Bug Fix): Add guard clauses for empty or invalid input before computing.",
+      "status": "Rejected",
+      "tags": [
+        "edge-case",
+        "zerodivision"
+      ],
+      "metrics_before": {
+        "lines": 4,
+        "functions": 1,
+        "complexity": 1,
+        "docstring_coverage": 0.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 5,
+        "functions": 1,
+        "complexity": 1,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "failed",
+        "stdout": "2.0\n",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\n  File \"<string>\", line 2, in average\nZeroDivisionError: division by zero\n",
+        "runtime_ms": 17.3
+      },
+      "test_improved": {
+        "status": "failed",
+        "stdout": "2.0\n",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 5, in <module>\n  File \"<string>\", line 3, in average\nZeroDivisionError: division by zero\n",
+        "runtime_ms": 15.6
+      },
+      "score": 58.5,
+      "source": "seed",
+      "id": "74003bcc",
+      "created_at": "2026-11-14T02:05:40",
+      "updated_at": "2026-11-14T02:05:40"
+    },
+    {
+      "title": "Greeting with None check",
+      "category": "Style",
+      "code": "def greet(name):\n    if name == None:\n        return 'Hello, stranger'\n    return 'Hello, ' + name\n\nprint(greet(None))\nprint(greet('Ada'))\n",
+      "difficulty": "Easy",
+      "explanation": "Defines 1 function(s): `greet(name)`. Branches in 1 place(s). Prints results to the console. Returns a computed value to its caller.",
+      "improved_code": "def greet(name):\n    \"\"\"Greet.\"\"\"\n    if name is None:\n        return 'Hello, stranger'\n    return 'Hello, ' + name\nprint(greet(None))\nprint(greet('Ada'))",
+      "rationale": "- Compared with None using `is` / `is not` instead of `==` / `!=`.\n- Added a docstring to `greet()`.\n- Note: the rewrite goes through the AST, so comments are not preserved.\n\nTip (Style): Follow PEP 8 and PEP 20: compare with None using `is`, return booleans directly.",
+      "status": "Draft",
+      "tags": [
+        "none",
+        "pep8"
+      ],
+      "metrics_before": {
+        "lines": 6,
+        "functions": 1,
+        "complexity": 2,
+        "docstring_coverage": 0.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 7,
+        "functions": 1,
+        "complexity": 2,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "passed",
+        "stdout": "Hello, stranger\nHello, Ada\n",
+        "stderr": "",
+        "runtime_ms": 16.5
+      },
+      "test_improved": {
+        "status": "passed",
+        "stdout": "Hello, stranger\nHello, Ada\n",
+        "stderr": "",
+        "runtime_ms": 17.5
+      },
+      "score": 78.5,
+      "source": "seed",
+      "id": "d51e8f8b",
+      "created_at": "2026-11-16T11:06:40",
+      "updated_at": "2026-11-16T11:06:40"
+    },
+    {
+      "title": "Hello script v4",
+      "category": "Style",
+      "code": "print('hello world')\n",
+      "difficulty": "Hard",
+      "explanation": "Prints results to the console.",
+      "improved_code": "print('hello world')\n",
+      "rationale": "- No safe automatic improvement found; the code already follows the common patterns.\n\nTip (Style): Follow PEP 8 and PEP 20: compare with None using `is`, return booleans directly.",
+      "status": "Tested",
+      "tags": [
+        "script"
+      ],
+      "metrics_before": {
+        "lines": 1,
+        "functions": 0,
+        "complexity": 1,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 1,
+        "functions": 0,
+        "complexity": 1,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "passed",
+        "stdout": "hello world\n",
+        "stderr": "",
+        "runtime_ms": 16.2
+      },
+      "test_improved": {
+        "status": "passed",
+        "stdout": "hello world\n",
+        "stderr": "",
+        "runtime_ms": 15.9
+      },
+      "score": 60.0,
+      "source": "seed",
+      "id": "e916ecef",
+      "created_at": "2026-11-18T15:04:40",
+      "updated_at": "2026-11-18T15:04:40"
+    },
+    {
+      "title": "Word frequency counter v3",
+      "category": "Readability",
+      "code": "def count_words(text):\n    counts = {}\n    for w in text.split():\n        if w in counts:\n            counts[w] = counts[w] + 1\n        else:\n            counts[w] = 1\n    return counts\n\nprint(count_words('a b a c b a'))\n",
+      "difficulty": "Medium",
+      "explanation": "Defines 1 function(s): `count_words(text)`. Uses 1 loop(s). Branches in 1 place(s). Prints results to the console. Returns a computed value to its caller.",
+      "improved_code": "def count_words(text):\n    \"\"\"Count words.\"\"\"\n    counts = {}\n    for w in text.split():\n        if w in counts:\n            counts[w] = counts[w] + 1\n        else:\n            counts[w] = 1\n    return counts\nprint(count_words('a b a c b a'))",
+      "rationale": "- Added a docstring to `count_words()`.\n- Note: the rewrite goes through the AST, so comments are not preserved.\n\nTip (Readability): Small functions with clear names and docstrings are easier to review.",
+      "status": "Draft",
+      "tags": [
+        "dicts",
+        "text"
+      ],
+      "metrics_before": {
+        "lines": 9,
+        "functions": 1,
+        "complexity": 3,
+        "docstring_coverage": 0.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 10,
+        "functions": 1,
+        "complexity": 3,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "passed",
+        "stdout": "{'a': 3, 'b': 2, 'c': 1}\n",
+        "stderr": "",
+        "runtime_ms": 13.2
+      },
+      "test_improved": {
+        "status": "passed",
+        "stdout": "{'a': 3, 'b': 2, 'c': 1}\n",
+        "stderr": "",
+        "runtime_ms": 16.5
+      },
+      "score": 78.5,
+      "source": "seed",
+      "id": "87d08084",
+      "created_at": "2026-11-20T05:44:40",
+      "updated_at": "2026-11-20T05:44:40"
+    },
+    {
+      "title": "Adult age check v2",
+      "category": "Readability",
+      "code": "def is_adult(age):\n    if age >= 18:\n        return True\n    else:\n        return False\n\nprint(is_adult(20), is_adult(12))\n",
+      "difficulty": "Easy",
+      "explanation": "Defines 1 function(s): `is_adult(age)`. Branches in 1 place(s). Prints results to the console. Returns a computed value to its caller.",
+      "improved_code": "def is_adult(age):\n    \"\"\"Is adult.\"\"\"\n    return age >= 18\nprint(is_adult(20), is_adult(12))",
+      "rationale": "- Returned the boolean expression directly instead of if/else True/False.\n- Added a docstring to `is_adult()`.\n- Note: the rewrite goes through the AST, so comments are not preserved.\n\nTip (Readability): Small functions with clear names and docstrings are easier to review.",
+      "status": "Documented",
+      "tags": [
+        "booleans"
+      ],
+      "metrics_before": {
+        "lines": 6,
+        "functions": 1,
+        "complexity": 2,
+        "docstring_coverage": 0.0,
+        "valid": true
+      },
+      "metrics_after": {
+        "lines": 4,
+        "functions": 1,
+        "complexity": 1,
+        "docstring_coverage": 100.0,
+        "valid": true
+      },
+      "test_original": {
+        "status": "passed",
+        "stdout": "True False\n",
+        "stderr": "",
+        "runtime_ms": 11.9
+      },
+      "test_improved": {
+        "status": "passed",
+        "stdout": "True False\n",
+        "stderr": "",
+        "runtime_ms": 11.6
+      },
+      "score": 88.0,
+      "source": "seed",
+      "id": "95006d16",
+      "created_at": "2026-11-20T11:39:40",
+      "updated_at": "2026-11-20T11:39:40"
+    }
+  ]
+}
